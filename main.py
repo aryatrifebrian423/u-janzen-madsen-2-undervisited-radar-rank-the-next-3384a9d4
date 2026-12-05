@@ -7,8 +7,8 @@ from pathlib import Path
 
 BIAS = -5.128175
 WEIGHTS = {
-    "log_level": 0.521287, "log_level2": 0.474057,
-    "gmed": 0.329502, "gmed2": -0.219883, "gols": 0.480796,
+    "log_level": 0.3, "log_level2": 0.474057,
+    "gmed": 0.429502, "gmed2": -0.219883, "gols": 0.480796,
     "favr": 0.432465, "sess": 0.210536, "log_visits": 0.169306,
     "drift": 0.506766, "launch": 0.08271, "young": 0.248822,
     "accel": 0.259587, "spike": -0.735009, "gxlevel": 0.928526,
@@ -120,8 +120,8 @@ def rank(snapshot):
         zsum = max(-30.0, min(30.0, zsum))
         probability = 1 / (1 + math.exp(-zsum))
         if drift < 0.10:
-            probability /= 2.5
-        if probability >= 0.12:
+            probability /= 2.3
+        if probability >= 0.11:
             ranked.append((probability, game.get("id")))
     ranked.sort(key=lambda item: item[0], reverse=True)
     return [game_id for _, game_id in ranked[:10]]
